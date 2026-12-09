@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cam3lentes — app Android do painel das 3 lentes</title>
+<meta name="description" content="APK Android que abre o painel das 3 câmeras (servidor cam3lentes, porta 8090) direto no celular. Download direto, sem Play Store.">
+<meta name="theme-color" content="#08090a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cam3lentes — app Android">
+<meta property="og:description" content="Painel das 3 lentes no celular: PTZ, snapshot, gravações e timeline.">
+<meta property="og:url" content="https://carlossaldanha.github.io/cam3lentes-app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235E6AD2'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Ccircle cx='32' cy='32' r='17'/%3E%3Ccircle cx='32' cy='32' r='9'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='32' cy='25' r='2.6'/%3E%3Ccircle cx='26' cy='36' r='2.6'/%3E%3Ccircle cx='38' cy='36' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#08090a;--surface:#101112;--surface2:#17181a;--bd:#23252a;--bd2:rgba(255,255,255,.06);
+  --txt:#f7f8f8;--txt2:#d0d6e0;--txt3:#8a8f98;--txt4:#62666d;
+  --brand:#5e6ad2;--violet:#828fff;--ok:#10b981;
+  --rlg:14px;--r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 8px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#5e6ad2,#828fff);
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.logo svg{width:30px;height:30px}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:650}
+.sub{color:var(--txt3);font-size:14px;margin-top:2px}
+.lead{color:var(--txt2);font-size:17px;margin:26px 0 0;max-width:60ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:30px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#fff;
+  border-radius:var(--r);padding:14px 22px;font-weight:600;font-size:16px;border:1px solid var(--brand);
+  transition:background .12s,border-color .12s}
+.btn:hover{background:var(--violet);border-color:var(--violet);text-decoration:none}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--txt2);border-color:var(--bd);font-weight:500;font-size:14px;padding:12px 16px}
+.btn.ghost:hover{background:var(--surface2);color:var(--txt);border-color:#34343a}
+.meta{color:var(--txt4);font-size:13px;font-family:ui-monospace,'JetBrains Mono',Consolas,monospace}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:34px 0 0}
+.card{background:var(--surface);border:1px solid var(--bd2);border-radius:var(--rlg);padding:18px 18px 16px}
+.card h3{margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:.01em}
+.card p{margin:0;color:var(--txt3);font-size:13.5px;line-height:1.55}
+h2{font-size:20px;margin:52px 0 14px;letter-spacing:-.01em;font-weight:600}
+ol,ul{margin:0;padding-left:22px;color:var(--txt2)}
+li{margin:8px 0}
+code{background:var(--surface2);border:1px solid var(--bd2);border-radius:6px;padding:2px 6px;
+  font-family:ui-monospace,Consolas,monospace;font-size:13.5px;color:#e7e9ee;word-break:break-all}
+pre{background:var(--surface);border:1px solid var(--bd2);border-radius:var(--r);padding:14px 16px;
+  overflow-x:auto;font-size:13px;line-height:1.55}
+pre code{background:none;border:0;padding:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd2);vertical-align:top}
+th{color:var(--txt3);font-weight:500;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{white-space:nowrap;color:var(--txt2)}
+.note{border-left:3px solid var(--brand);background:rgba(94,106,210,.07);border-radius:0 var(--r) var(--r) 0;
+  padding:12px 16px;color:var(--txt2);font-size:14px;margin:16px 0}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);
+  border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.08);border-radius:999px;padding:3px 10px}
+.pill.warn{color:#f5b942;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)}
+footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color:var(--txt4);font-size:13px}
+.hash{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--txt4);word-break:break-all;line-height:1.5}
+@media (max-width:480px){header{padding-top:36px}.cta .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="3">
+            <circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="9"/>
+          </g>
+          <g fill="#fff">
+            <circle cx="32" cy="25" r="2.6"/><circle cx="26" cy="36" r="2.6"/><circle cx="38" cy="36" r="2.6"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>cam3lentes</h1>
+        <div class="sub">app Android do painel das 3 lentes</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      O painel que já roda no PC agora abre no celular: as três lentes juntas, com PTZ, snapshot,
+      gravações e timeline. É um WebView nativo apontando para o seu <code>servidor.py</code> —
+      o vídeo continua saindo do PC, o app só exibe.
+    </p>
+
+    <div class="cta">
+      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/cam3lentes-1.0.apk">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/>
+        </svg>
+        Baixar APK · 1.0
+      </a>
+      <a class="btn ghost" href="#instalar">Como instalar</a>
+      <span class="meta">149 KB · Android 6+ · sem Play Store</span>
+    </div>
+    <div style="margin-top:14px"><span class="pill">testado em emulador API 35</span></div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>3 lentes ao vivo</h3>
+      <p>As três câmeras na mesma tela, 8–14 fps no celular, com o atraso de sempre do MJPEG local.</p>
+    </div>
+    <div class="card">
+      <h3>PTZ e snapshot</h3>
+      <p>Direcionais e zoom nas lentes que suportam. “Salvar frame” grava um JPEG 1280×720 em <code>Download/</code>.</p>
+    </div>
+    <div class="card">
+      <h3>Gravações e timeline</h3>
+      <p>Abre as mesmas páginas do painel do PC: lista de vídeos, eventos e player dentro do app.</p>
+    </div>
+    <div class="card">
+      <h3>Endereço salvo</h3>
+      <p>Escolhe uma vez entre LAN e DDNS; da próxima vez abre direto no painel.</p>
+    </div>
+  </div>
+
+  <h2 id="instalar">Instalar no celular</h2>
+  <ol>
+    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/cam3lentes-1.0.apk">cam3lentes-1.0.apk</a> no próprio celular.</li>
+    <li>Abra o arquivo. O Android vai pedir autorização para instalar de fonte desconhecida — permita só para o app de onde veio o arquivo (navegador, Drive, WhatsApp).</li>
+    <li>Abra o <strong>cam3lentes</strong> e escolha o endereço do painel:
+      <ul>
+        <li>em casa: <code>http://192.168.8.43:8090/</code></li>
+        <li>fora de casa: <code>http://smarttechserver.ddns.net:8090/</code></li>
+      </ul>
+    </li>
+    <li>Entre com o usuário e a senha do painel. A sessão fica salva por 30 dias.</li>
+  </ol>
+
+  <div class="note">
+    O servidor (<code>servidor.py</code>, porta 8090) precisa estar no ar no PC. O endereço LAN só
+    responde se o celular estiver na mesma rede; fora dela, use o DDNS — e o PC precisa estar ligado.
+  </div>
+
+  <h2>Verificação do download</h2>
+  <p style="color:var(--txt3);font-size:14px;margin:0 0 10px">
+    O APK é assinado (não é build de depuração). Confira o hash depois de baixar:
+  </p>
+  <pre><code>sha256sum cam3lentes-1.0.apk
+e42057ccc65b628f93281ce458cf875b23ddf872c1aaf5489df3e81248aafa54</code></pre>
+
+  <h2>O que muda em relação ao painel do PC</h2>
+  <table>
+    <tr><th>Recurso</th><th>No app</th></tr>
+    <tr><td>Vídeo das 3 lentes</td><td>igual ao painel, taxa limitada pela rede do celular</td></tr>
+    <tr><td>PTZ</td><td>igual (segurar para mover, soltar para parar)</td></tr>
+    <tr><td>Salvar frame</td><td>grava em <code>Download/</code> via MediaStore</td></tr>
+    <tr><td>Zoom da página</td><td>desligado (evita gesto acidental)</td></tr>
+    <tr><td>Tela</td><td>não apaga enquanto o app está aberto</td></tr>
+    <tr><td>Voltar</td><td>volta uma página do painel; na raiz, sai do app</td></tr>
+  </table>
+
+  <h2>Limites conhecidos</h2>
+  <ul>
+    <li>Não foi testado em celular real — só em emulador Android 15 (API 35).</li>
+    <li>Áudio da lente e gravação de vídeo pelo app não foram exercitados.</li>
+    <li>Acesso por DDNS em rede móvel ainda não foi medido.</li>
+  </ul>
+
+  <h2>Abrir já no painel</h2>
+  <p style="color:var(--txt2);font-size:14px">
+    Para pular a tela de escolha de endereço, dá para iniciar o app apontando direto para o painel
+    (útil em automação ou atalho):
+  </p>
+  <pre><code>adb shell am start -n br.cam3lentes.app/.MainActivity \
+  -e url http://192.168.8.43:8090/</code></pre>
+
+  <footer>
+    <div>Código e releases: <a href="https://github.com/carlossaldanha/cam3lentes-app">github.com/carlossaldanha/cam3lentes-app</a></div>
+    <div class="hash" style="margin-top:8px">SHA-256 do APK: e42057ccc65b628f93281ce458cf875b23ddf872c1aaf5489df3e81248aafa54</div>
+  </footer>
+
+</div>
+</body>
+</html>
