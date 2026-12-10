@@ -97,14 +97,14 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
     </p>
 
     <div class="cta">
-      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/cam3lentes-1.0.apk">
+      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/cam3lentes.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/>
         </svg>
-        Baixar APK · 1.0
+        Baixar APK · 1.1
       </a>
       <a class="btn ghost" href="#instalar">Como instalar</a>
-      <span class="meta">149 KB · Android 6+ · sem Play Store</span>
+      <span class="meta">155 KB · Android 6+ · sem Play Store</span>
     </div>
     <div style="margin-top:14px"><span class="pill">testado em emulador API 35</span></div>
   </header>
@@ -126,11 +126,15 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
       <h3>Endereço salvo</h3>
       <p>Escolhe uma vez entre LAN e DDNS; da próxima vez abre direto no painel.</p>
     </div>
+    <div class="card">
+      <h3>Atualiza sozinho</h3>
+      <p>Confere o GitHub a cada 6 h, baixa o APK novo, valida a assinatura e abre o instalador. Sem Play Store.</p>
+    </div>
   </div>
 
   <h2 id="instalar">Instalar no celular</h2>
   <ol>
-    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/cam3lentes-1.0.apk">cam3lentes-1.0.apk</a> no próprio celular.</li>
+    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/cam3lentes.apk">cam3lentes.apk</a> no próprio celular.</li>
     <li>Abra o arquivo. O Android vai pedir autorização para instalar de fonte desconhecida — permita só para o app de onde veio o arquivo (navegador, Drive, WhatsApp).</li>
     <li>Abra o <strong>cam3lentes</strong> e escolha o endereço do painel:
       <ul>
@@ -139,6 +143,9 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
       </ul>
     </li>
     <li>Entre com o usuário e a senha do painel. A sessão fica salva por 30 dias.</li>
+    <li>Na primeira vez que o app pedir para se atualizar, autorize <em>instalar apps desconhecidos</em>
+        para o cam3lentes. Depois disso a atualização acontece dentro do próprio app
+        (checagem automática a cada 6 h ou no link “Verificar atualização” da tela inicial).</li>
   </ol>
 
   <div class="note">
@@ -150,8 +157,8 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
   <p style="color:var(--txt3);font-size:14px;margin:0 0 10px">
     O APK é assinado (não é build de depuração). Confira o hash depois de baixar:
   </p>
-  <pre><code>sha256sum cam3lentes-1.0.apk
-e42057ccc65b628f93281ce458cf875b23ddf872c1aaf5489df3e81248aafa54</code></pre>
+  <pre><code>sha256sum cam3lentes.apk
+06bea4683be818327761fb828c977df7322dd592e9587806f7e4a17e2f964fe7</code></pre>
 
   <h2>O que muda em relação ao painel do PC</h2>
   <table>
@@ -181,7 +188,7 @@ e42057ccc65b628f93281ce458cf875b23ddf872c1aaf5489df3e81248aafa54</code></pre>
 
   <footer>
     <div>Código e releases: <a href="https://github.com/carlossaldanha/cam3lentes-app">github.com/carlossaldanha/cam3lentes-app</a></div>
-    <div class="hash" style="margin-top:8px">SHA-256 do APK: e42057ccc65b628f93281ce458cf875b23ddf872c1aaf5489df3e81248aafa54</div>
+    <div class="hash" style="margin-top:8px">SHA-256 do APK: 06bea4683be818327761fb828c977df7322dd592e9587806f7e4a17e2f964fe7</div>
   </footer>
 
 </div>
