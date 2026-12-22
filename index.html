@@ -112,17 +112,17 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
     </p>
 
     <div class="cta">
-      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.5.apk">
+      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.6.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/>
         </svg>
-        Baixar Android · 1.5
+        Baixar Android · 1.6
       </a>
-      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.0.10.exe">
+      <a class="btn" href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.0.11.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/>
         </svg>
-        Baixar Windows · 1.0.10
+        Baixar Windows · 1.0.11
       </a>
       <span class="meta">APK 263 KB · Android 6+ &nbsp;|&nbsp; exe 100 MB portátil · Windows 10+</span>
     </div>
@@ -154,12 +154,12 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
 
   <h2 id="instalar">Instalar no celular</h2>
   <ol>
-    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.5.apk">Unblinded-1.5.apk</a> no próprio celular.</li>
+    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.6.apk">Unblinded-1.6.apk</a> no próprio celular.</li>
     <li>Abra o arquivo. O Android vai pedir autorização para instalar de fonte desconhecida — permita só para o app de onde veio o arquivo (navegador, Drive, WhatsApp).</li>
     <li>Abra o <strong>Unblinded</strong> e escolha o endereço do painel:
       <ul>
-        <li>em casa: <code>http://192.168.8.43:8090/</code></li>
-        <li>fora de casa: <code>http://smarttechserver.ddns.net:8090/</code></li>
+        <li>em casa: <code>https://192.168.8.43:8090/</code></li>
+        <li>fora de casa: <code>https://smarttechserver.ddns.net:8090/</code></li>
       </ul>
     </li>
     <li>Entre com o usuário e a senha do painel. A sessão fica salva por 30 dias.</li>
@@ -175,18 +175,25 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
 
   <h2 id="desktop">App desktop (Windows)</h2>
   <ol>
-    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.0.10.exe">Unblinded-1.0.10.exe</a> (~100 MB) e execute. É portátil: não instala nada.</li>
+    <li>Baixe o <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-1.0.11.exe">Unblinded-1.0.11.exe</a> (~100 MB) e execute. É portátil: não instala nada.</li>
     <li>Se o servidor não estiver no ar, o app sobe o <code>servidor.py</code> (porta 8090) e abre o painel numa janela nativa.</li>
     <li>O vídeo vem por WebRTC (H265) do go2rtc, decodificado na GPU — sem o laço de snapshots que gravava em disco.</li>
     <li>Fechar a janela encerra o servidor, o go2rtc e os ffmpeg.</li>
   </ol>
+  <p style="color:var(--txt2);font-size:14px;margin:14px 0 0">
+    <strong>Pacote portátil completo</strong> (para outra pasta ou outro PC):
+    <a href="https://github.com/carlossaldanha/cam3lentes-app/releases/latest/download/Unblinded-portatil-1.0.11.zip">Unblinded-portatil-1.0.11.zip</a>
+    (~227 MB) — exe + servidor + Python 3.11 embutido (numpy, Pillow, onnxruntime) + ffmpeg +
+    go2rtc + modelos + certificado tls. Descompacte em qualquer pasta e rode o exe: ele acha o
+    servidor e o python pela própria pasta, sem caminho fixo.
+  </p>
 
   <h2>Verificação do download</h2>
   <p style="color:var(--txt3);font-size:14px;margin:0 0 10px">
     O APK é assinado (não é build de depuração). Confira o hash depois de baixar:
   </p>
-  <pre><code>sha256sum Unblinded-1.5.apk
-ef90626fc95b9eee3b404ed0559503d06bd67e6f652096b6a4bd7d85a70910c4</code></pre>
+  <pre><code>sha256sum Unblinded-1.6.apk
+1205acab05da3b4b0e3d6d65770f950d5b6673dc4fbd7b4b3dc10700178bc3ad</code></pre>
 
   <h2>O que muda em relação ao painel do PC</h2>
   <table>
@@ -201,6 +208,10 @@ ef90626fc95b9eee3b404ed0559503d06bd67e6f652096b6a4bd7d85a70910c4</code></pre>
 
   <h2 id="novidades">O que há de novo</h2>
   <ul>
+    <li><strong>HTTPS no painel</strong> — certificado próprio em <code>tls/</code>, cookie <code>Secure</code>, go2rtc atrás de <code>/go2rtc</code> no mesmo servidor; o cloudflared sobe com <code>--no-tls-verify</code>. (Certificado autoassinado: o navegador avisa uma vez.)</li>
+    <li><strong>Exe 1.0.11 portátil de verdade</strong> — procura <code>servidor.py</code> e o python pela pasta do exe / variáveis UNBLINDED_DIR e UNBLINDED_PYTHON; <code>sobe_servidor.vbs</code> recebe python e pasta como argumentos.</li>
+    <li><strong>Bip da detecção com a janela minimizada</strong> — poll leve de <code>/detect</code> e <code>/motion</code> continua rodando pausado e o AudioContext toca sem gesto (autoplay-policy).</li>
+    <li><strong>APK 1.6 — auto-update consertado</strong> — a checagem silenciosa agora roda no <code>onResume</code> (antes só no onCreate: app vivo nunca mais consultava) e não baixa o APK inteiro a cada 6 h (só a API; o download vai com progresso quando você aceita). WebView aceita o certificado autoassinado e o hub já aponta para https.</li>
     <li><strong>APK 1.5 — tela local e ícone no tema gamer</strong> — a tela de escolha de endereço (embutida no app) e o ícone/splash agora usam a paleta ciano (olho neon) do painel.</li>
     <li><strong>Áudio da câmera sem picotar</strong> — o stream virou PCM s16le 8 kHz (o bloco MP3 cortado perdia ~90 ms no decode) e o painel remonta WAV em blocos antes de tocar.</li>
     <li><strong>Arrastar as lentes</strong> — segure o card e solte sobre outro para reordenar; a ordem fica salva (localStorage) e vale no próximo abrir.</li>
@@ -224,11 +235,11 @@ ef90626fc95b9eee3b404ed0559503d06bd67e6f652096b6a4bd7d85a70910c4</code></pre>
     (útil em automação ou atalho):
   </p>
   <pre><code>adb shell am start -n br.cam3lentes.app/.MainActivity \
-  -e url http://192.168.8.43:8090/</code></pre>
+  -e url https://192.168.8.43:8090/</code></pre>
 
   <footer>
     <div>Código e releases: <a href="https://github.com/carlossaldanha/cam3lentes-app">github.com/carlossaldanha/cam3lentes-app</a></div>
-    <div class="hash" style="margin-top:8px">SHA-256 do APK (1.5): ef90626fc95b9eee3b404ed0559503d06bd67e6f652096b6a4bd7d85a70910c4<br>SHA-256 do exe (1.0.10): d849e3a54d94a57a52fd2c1eaf6d77963288766dc4aa0c9b8c749e420b227c0f</div>
+    <div class="hash" style="margin-top:8px">SHA-256 do APK (1.6): 1205acab05da3b4b0e3d6d65770f950d5b6673dc4fbd7b4b3dc10700178bc3ad<br>SHA-256 do exe (1.0.11): 58146d49944a741b839ea1ef69bad0f76ec10ae7a1af339b8f3a213437710442</div>
   </footer>
 
 </div>
