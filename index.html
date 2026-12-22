@@ -5,49 +5,65 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unblinded — painel de câmeras (Android e Windows)</title>
 <meta name="description" content="Apps do painel de câmeras Unblinded: APK Android e app desktop Windows. Download direto.">
-<meta name="theme-color" content="#08090a">
+<meta name="theme-color" content="#04060b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Unblinded — app Android">
 <meta property="og:description" content="Painel das câmeras no celular: PTZ, snapshot, gravações e timeline.">
 <meta property="og:url" content="https://carlossaldanha.github.io/cam3lentes-app/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1015'/%3E%3Cpath d='M4.5 32C10 23.6 19 19 32 19s22 4.6 27.5 13C54 40.4 45 45 32 45S10 40.4 4.5 32z' fill='%2307090c' stroke='%237c8aa0' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%231b2534' stroke='%2362708a' stroke-width='2.6'/%3E%3Ccircle cx='32' cy='32' r='4.6' fill='%23040506'/%3E%3Ccircle cx='28.8' cy='28.8' r='2' fill='%2395a3ba'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1015'/%3E%3Cpath d='M4.5 32C10 23.6 19 19 32 19s22 4.6 27.5 13C54 40.4 45 45 32 45S10 40.4 4.5 32z' fill='%23061420' stroke='%2300e5ff' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%230b2a38' stroke='%2322d3ee' stroke-width='2.6'/%3E%3Ccircle cx='32' cy='32' r='4.6' fill='%2302070c'/%3E%3Ccircle cx='28.8' cy='28.8' r='2' fill='%23bff6ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#08090a;--surface:#101112;--surface2:#17181a;--bd:#23252a;--bd2:rgba(255,255,255,.06);
-  --txt:#f7f8f8;--txt2:#d0d6e0;--txt3:#8a8f98;--txt4:#62666d;
-  --brand:#5e6ad2;--violet:#828fff;--ok:#10b981;
+  --bg:#04060b;--surface:#0a1019;--surface2:#0e1622;--bd:rgba(0,229,255,.18);--bd2:rgba(0,229,255,.12);
+  --txt:#e8f4ff;--txt2:#b6cde0;--txt3:#8d9fb3;--txt4:#6a7f94;
+  --brand:#00e5ff;--violet:#8b5cf6;--ok:#00e676;--err:#ff3860;
   --rlg:14px;--r:10px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);
-  font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.6;
+body{margin:0;color:var(--txt);
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgba(0,229,255,.13), transparent 62%),
+    radial-gradient(900px 480px at 108% 4%, rgba(139,92,246,.13), transparent 60%),
+    linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px) 0 0 / 100% 42px,
+    linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px) 0 0 / 42px 100%,
+    var(--bg);
+  font-family:'Rajdhani','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:17px;line-height:1.6;
   -webkit-font-smoothing:antialiased}
-a{color:var(--violet);text-decoration:none}
+h1,h2,h3{font-family:'Orbitron','Rajdhani',sans-serif}
+a{color:#5ee6ff;text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 header{padding:56px 0 8px}
 .brand{display:flex;align-items:center;gap:14px}
-.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#171b22,#080a0d);
-  border:1px solid #262d38;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.logo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0c1a26,#04080e);
+  border:1px solid rgba(0,229,255,.35);display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  box-shadow:0 0 26px -8px rgba(0,229,255,.6)}
 .logo svg{width:38px;height:38px}
-h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0;letter-spacing:-.02em;font-weight:650}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0;letter-spacing:.04em;font-weight:800;
+  text-transform:uppercase;color:#c8f3ff;text-shadow:0 0 18px rgba(0,229,255,.45)}
 .sub{color:var(--txt3);font-size:14px;margin-top:2px}
 .lead{color:var(--txt2);font-size:17px;margin:26px 0 0;max-width:60ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:30px 0 8px}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#fff;
-  border-radius:var(--r);padding:14px 22px;font-weight:600;font-size:16px;border:1px solid var(--brand);
-  transition:background .12s,border-color .12s}
-.btn:hover{background:var(--violet);border-color:var(--violet);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--brand);color:#04121c;
+  border-radius:var(--r);padding:14px 22px;font-weight:700;font-size:16px;border:1px solid var(--brand);
+  font-family:'Orbitron',sans-serif;letter-spacing:.03em;
+  box-shadow:0 0 18px rgba(0,229,255,.4);
+  transition:background .12s,border-color .12s,filter .12s}
+.btn:hover{filter:brightness(1.08);text-decoration:none}
 .btn svg{width:18px;height:18px}
-.btn.ghost{background:transparent;color:var(--txt2);border-color:var(--bd);font-weight:500;font-size:14px;padding:12px 16px}
-.btn.ghost:hover{background:var(--surface2);color:var(--txt);border-color:#34343a}
+.btn.ghost{background:transparent;color:var(--txt2);border-color:var(--bd);font-weight:500;font-size:14px;padding:12px 16px;box-shadow:none}
+.btn.ghost:hover{background:var(--surface2);color:var(--txt);border-color:rgba(0,229,255,.45)}
 .meta{color:var(--txt4);font-size:13px;font-family:ui-monospace,'JetBrains Mono',Consolas,monospace}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:34px 0 0}
-.card{background:var(--surface);border:1px solid var(--bd2);border-radius:var(--rlg);padding:18px 18px 16px}
-.card h3{margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:.01em}
+.card{background:var(--surface);border:1px solid var(--bd2);border-radius:var(--rlg);padding:18px 18px 16px;
+  box-shadow:inset 0 0 22px rgba(0,229,255,.04)}
+.card h3{margin:0 0 6px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#bfe9f5}
 .card p{margin:0;color:var(--txt3);font-size:13.5px;line-height:1.55}
-h2{font-size:20px;margin:52px 0 14px;letter-spacing:-.01em;font-weight:600}
+h2{font-size:19px;margin:52px 0 14px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;color:#bfe9f5;
+  text-shadow:0 0 14px rgba(0,229,255,.3)}
 ol,ul{margin:0;padding-left:22px;color:var(--txt2)}
 li{margin:8px 0}
 code{background:var(--surface2);border:1px solid var(--bd2);border-radius:6px;padding:2px 6px;
@@ -59,10 +75,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bd2);vertical-align:top}
 th{color:var(--txt3);font-weight:500;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
 td:first-child{white-space:nowrap;color:var(--txt2)}
-.note{border-left:3px solid var(--brand);background:rgba(94,106,210,.07);border-radius:0 var(--r) var(--r) 0;
+.note{border-left:3px solid var(--brand);background:rgba(0,229,255,.07);border-radius:0 var(--r) var(--r) 0;
   padding:12px 16px;color:var(--txt2);font-size:14px;margin:16px 0}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ok);
-  border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.08);border-radius:999px;padding:3px 10px}
+  border:1px solid rgba(0,230,118,.3);background:rgba(0,230,118,.08);border-radius:999px;padding:3px 10px}
 .pill.warn{color:#f5b942;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)}
 footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color:var(--txt4);font-size:13px}
 .hash{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--txt4);word-break:break-all;line-height:1.5}
@@ -76,10 +92,10 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
     <div class="brand">
       <div class="logo">
         <svg viewBox="0 0 64 64" aria-hidden="true">
-          <path d="M4.5 32C10 23.6 19 19 32 19s22 4.6 27.5 13C54 40.4 45 45 32 45S10 40.4 4.5 32z" fill="#07090c" stroke="#7c8aa0" stroke-width="2.6" stroke-linejoin="round"/>
-          <circle cx="32" cy="32" r="10" fill="#1b2534" stroke="#62708a" stroke-width="2.6"/>
-          <circle cx="32" cy="32" r="4.6" fill="#040506"/>
-          <circle cx="28.8" cy="28.8" r="2" fill="#95a3ba"/>
+          <path d="M4.5 32C10 23.6 19 19 32 19s22 4.6 27.5 13C54 40.4 45 45 32 45S10 40.4 4.5 32z" fill="#061420" stroke="#00e5ff" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="10" fill="#0b2a38" stroke="#22d3ee" stroke-width="2.6"/>
+          <circle cx="32" cy="32" r="4.6" fill="#02070c"/>
+          <circle cx="28.8" cy="28.8" r="2" fill="#bff6ff"/>
         </svg>
       </div>
       <div>
@@ -182,6 +198,17 @@ footer{margin:64px 0 40px;padding-top:22px;border-top:1px solid var(--bd2);color
     <tr><td>Tela</td><td>não apaga enquanto o app está aberto</td></tr>
     <tr><td>Voltar</td><td>volta uma página do painel; na raiz, sai do app</td></tr>
   </table>
+
+  <h2 id="novidades">O que há de novo</h2>
+  <ul>
+    <li><strong>Áudio da câmera sem picotar</strong> — o stream virou PCM s16le 8 kHz (o bloco MP3 cortado perdia ~90 ms no decode) e o painel remonta WAV em blocos antes de tocar.</li>
+    <li><strong>Arrastar as lentes</strong> — segure o card e solte sobre outro para reordenar; a ordem fica salva (localStorage) e vale no próximo abrir.</li>
+    <li><strong>Tema gamer</strong> — painel, tela de login, ícone do topo e favicon na paleta neon (ciano #00e5ff + violeta #8b5cf6, fontes Orbitron/Rajdhani).</li>
+    <li><strong>Configuração da câmera pelo app</strong> — abas de detecção de movimento, vídeo/codificação (FPS, bitrate, resolução com máscara de capacidade), imagem, alarme e avançado, via DVRIP (1042/1040) com confirmação por releitura.</li>
+    <li><strong>Detecção de movimento da câmera + som</strong> — o AlarmInfo do DVRIP entra em <code>/motion</code> e o switch <em>Som</em> bipa nas detecções (mudo enquanto o áudio da câmera está tocando).</li>
+    <li><strong>Gravação única por cena</strong> — janela global de 10 s (teto 60 s): a mesma cena vista por várias lentes vira um só MP4.</li>
+    <li><strong>Seletores alinhados</strong> — Recorte, IA RT e Qualidade com o mesmo tamanho no cabeçalho.</li>
+  </ul>
 
   <h2>Limites conhecidos</h2>
   <ul>
